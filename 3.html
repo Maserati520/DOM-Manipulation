@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Assignment</title>
+  <script>tailwind.config={darkMode:"class"}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between p-4">
+      <h1 class="text-xl font-bold text-blue-600">Course Hub</h1>
+      <div class="flex gap-2 md:hidden">
+        <button id="themeMobile" class="rounded bg-blue-600 px-3 py-2 text-white">Dark</button>
+        <button id="hamburger" class="rounded border px-3 py-2">&#9776;</button>
+      </div>
+      <div id="nav" class="hidden items-center gap-2 md:flex">
+        <a class="nav active" href="#home">Home</a>
+        <a class="nav" href="#inputSec">Student</a>
+        <div class="relative">
+          <button id="dropBtn" class="nav">Activities &#9662;</button>
+          <div id="dropMenu" class="dropdown absolute right-0 mt-2 hidden w-40 rounded p-2 shadow">
+            <a class="nav block" href="#cards">Cards</a>
+            <a class="nav block" href="#listSec">List</a>
+          </div>
+        </div>
+        <a class="nav" href="#contact">Contact</a>
+        <button id="theme" class="rounded bg-blue-600 px-3 py-2 text-white">Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl p-4">
+    <section id="home" class="card">
+      <h2 class="text-2xl font-bold">Welcome to Course Hub</h2>
+      <p id="para" class="muted mt-2">New students can introduce themselves, explore four courses, and join a course using the cards below.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="changeText" class="btn">Change Text</button>
+        <button id="reset" class="btn bg-emerald-600">Reset Page</button>
+      </div>
+    </section>
+
+    <section id="inputSec" class="card mt-5">
+      <h2 class="text-2xl font-bold">New Student Introduction</h2>
+      <p class="muted mt-2">Please introduce yourself by typing your full name before joining a course.</p>
+      <input id="nameInput" class="input mt-3" placeholder="Enter your full name" />
+      <button id="showInput" class="btn mt-3">Introduce Myself</button>
+      <p class="mt-3">Student message: <b id="output">(waiting for your name)</b></p>
+    </section>
+
+    <section id="listSec" class="card mt-5">
+      <h2 class="text-2xl font-bold">Selected Courses</h2>
+      <div class="mt-3 grid gap-2 sm:grid-cols-2">
+        <input id="itemInput" class="input" placeholder="Add another course or note" />
+        <input id="searchInput" class="input" placeholder="Search selected courses" />
+      </div>
+      <button id="addItem" class="btn mt-3">Add Note</button>
+      <p class="muted mt-2 text-sm">Joined courses and notes appear here. Click an item to remove it.</p>
+      <ul id="list" class="mt-3 space-y-2"></ul>
+    </section>
+
+    <section id="cards" class="card mt-5">
+      <h2 class="text-2xl font-bold">Choose from 4 Courses</h2>
+      <div id="cardGrid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    Course Hub - Student course selection page
+  </footer>
+
+  <style type="text/tailwindcss">
+    .card{@apply rounded-lg p-5 shadow}
+    .btn{@apply rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700}
+    .input{@apply w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500}
+    .nav{@apply rounded px-3 py-2}
+    .active{@apply font-semibold}
+  </style>
+  <style>
+    :root{--bg:#f1f5f9;--panel:#fff;--text:#0f172a;--muted:#475569;--line:#cbd5e1;--hover:#f1f5f9;--active:#dbeafe;--activeText:#1d4ed8}
+    html.dark{--bg:#020617;--panel:#0f172a;--text:#e2e8f0;--muted:#cbd5e1;--line:#334155;--hover:#1e293b;--active:#1e293b;--activeText:#93c5fd}
+    body{min-height:100vh;background:var(--bg);color:var(--text);transition:.25s}
+    .topbar{position:sticky;top:0;z-index:10;background:var(--panel);box-shadow:0 1px 8px #0002}
+    .card,.dropdown,.footer{background:var(--panel);color:var(--text)}
+    .footer{margin-top:1.5rem;padding:1rem;text-align:center;color:var(--muted)}
+    .input{background:var(--panel);border-color:var(--line);color:var(--text)}
+    .muted{color:var(--muted)}
+    .nav:hover{background:var(--hover)}
+    .active{background:var(--active);color:var(--activeText)}
+    article,li,#hamburger{border-color:var(--line)!important}
+  </style>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav");
+    const dropdownButton = document.getElementById("dropBtn");
+    const dropdownMenu = document.getElementById("dropMenu");
+    const themeButton = document.getElementById("theme");
+    const themeMobileButton = document.getElementById("themeMobile");
+    const paragraph = document.getElementById("para");
+    const changeTextButton = document.getElementById("changeText");
+    const resetButton = document.getElementById("reset");
+    const nameInput = document.getElementById("nameInput");
+    const showInputButton = document.getElementById("showInput");
+    const output = document.getElementById("output");
+    const itemInput = document.getElementById("itemInput");
+    const searchInput = document.getElementById("searchInput");
+    const addItemButton = document.getElementById("addItem");
+    const list = document.getElementById("list");
+    const cardGrid = document.getElementById("cardGrid");
+    const originalText = paragraph.textContent;
+
+    const activities = [
+      ["Web Design Course","Build responsive websites with HTML, CSS, and layout skills.","https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"],
+      ["Computer Basics","Learn typing, files, email, internet use, and online tools.","https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"],
+      ["Digital Marketing","Create online content, manage pages, and understand adverts.","https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80"],
+      ["JavaScript Practice","Use DOM manipulation to make interactive web pages.","https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80"]
+    ];
+
+    activities.forEach(function(activity) {
+      const title = activity[0];
+      const description = activity[1];
+      const image = activity[2];
+
+      const card = document.createElement("article");
+      card.className = "rounded-lg border p-4";
+      card.innerHTML = `
+        <img class="mb-3 h-36 w-full rounded object-cover" src="${image}" alt="${title}" />
+        <h3 class="font-bold">${title}</h3>
+        <p class="muted mt-2 text-sm">${description}</p>
+        <button class="select btn mt-3" data-title="${title}">Join Course</button>
+      `;
+      cardGrid.appendChild(card);
+    });
+
+    function setTheme(dark){
+      document.documentElement.classList.toggle("dark",dark);
+      localStorage.setItem("theme",dark?"dark":"light");
+      themeButton.textContent = dark ? "Light" : "Dark";
+      themeMobileButton.textContent = dark ? "Light" : "Dark";
+    }
+
+    function addListItem(text){
+      if(!text)return;
+      const listItem = document.createElement("li");
+      listItem.textContent = text;
+      listItem.className = "cursor-pointer rounded border p-2";
+      listItem.addEventListener("click", function() {
+        listItem.remove();
+      });
+      list.appendChild(listItem);
+      filterList();
+    }
+
+    function studentName(){
+      return nameInput.value.trim() || "New student";
+    }
+
+    function filterList(){
+      const searchText = searchInput.value.toLowerCase();
+      const allListItems = document.querySelectorAll("#list li");
+
+      allListItems.forEach(function(listItem) {
+        const itemText = listItem.textContent.toLowerCase();
+        listItem.style.display = itemText.includes(searchText) ? "block" : "none";
+      });
+    }
+
+    hamburger.addEventListener("click", function() {
+      navMenu.classList.toggle("hidden");
+    });
+
+    dropdownButton.addEventListener("click", function() {
+      dropdownMenu.classList.toggle("hidden");
+    });
+
+    themeButton.addEventListener("click", function() {
+      setTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    themeMobileButton.addEventListener("click", function() {
+      setTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    changeTextButton.addEventListener("click", function() {
+      paragraph.textContent = "Welcome, " + studentName() + ". Choose one of the four courses and it will be added to your selected courses list.";
+    });
+
+    showInputButton.addEventListener("click", function() {
+      output.textContent = "Hello, " + studentName() + ". Please choose a course below.";
+    });
+
+    addItemButton.addEventListener("click", function() {
+      addListItem(itemInput.value.trim());
+      itemInput.value = "";
+    });
+
+    searchInput.addEventListener("input", filterList);
+
+    const courseButtons = document.querySelectorAll(".select");
+    courseButtons.forEach(function(button) {
+      button.addEventListener("click", function(event) {
+        addListItem(studentName() + " joined " + event.target.dataset.title);
+      });
+    });
+
+    const navLinks = document.querySelectorAll(".nav");
+    navLinks.forEach(function(link) {
+      link.addEventListener("click", function(event) {
+        if(event.target.tagName === "A"){
+          navLinks.forEach(function(navLink) {
+            navLink.classList.remove("active");
+          });
+          event.target.classList.add("active");
+          navMenu.classList.add("hidden");
+          dropdownMenu.classList.add("hidden");
+        }
+      });
+    });
+
+    resetButton.addEventListener("click", function() {
+      paragraph.textContent = originalText;
+      nameInput.value = "";
+      itemInput.value = "";
+      searchInput.value = "";
+      output.textContent = "(waiting for your name)";
+      list.innerHTML = "";
+      dropdownMenu.classList.add("hidden");
+      setTheme(false);
+    });
+
+    setTheme(false);
+  </script>
+</body>
+</html>

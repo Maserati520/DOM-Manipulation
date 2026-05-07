@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Practice</title>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 p-6 text-slate-900 transition dark:bg-slate-950 dark:text-slate-100">
+  <main class="mx-auto max-w-xl rounded-lg bg-white p-6 shadow-sm dark:bg-slate-900">
+    <div class="flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold">Search Features</h1>
+      <button id="themeBtn" class="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white" type="button">Dark</button>
+    </div>
+
+    <div class="mt-5 flex gap-2">
+      <input id="searchInput" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-950" type="search" placeholder="Search something..." />
+      <button id="clearBtn" class="rounded-lg border px-4 py-2 dark:border-slate-700" type="button">Clear</button>
+    </div>
+
+    <ul id="itemList" class="mt-5 space-y-2"></ul>
+  </main>
+
+  <script>
+    const items = ["Mobile Friendly", "Fast Loading", "SEO Optimized", "User Friendly", "Secure"];
+    const list = document.getElementById("itemList");
+    const search = document.getElementById("searchInput");
+
+    const render = () => {
+      const query = search.value.toLowerCase();
+      list.innerHTML = items
+        .filter((item) => item.toLowerCase().includes(query))
+        .map((item) => `<li class="rounded-lg border border-slate-200 p-3 dark:border-slate-700">${item}</li>`)
+        .join("") || `<li class="rounded-lg border border-dashed p-3 text-slate-500 dark:border-slate-700">No results found.</li>`;
+    };
+
+    const setTheme = (dark) => {
+      document.documentElement.classList.toggle("dark", dark);
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = dark ? "Light" : "Dark";
+    };
+
+    search.addEventListener("input", render);
+    document.getElementById("clearBtn").addEventListener("click", () => { search.value = ""; render(); });
+    document.getElementById("themeBtn").addEventListener("click", () => setTheme(!document.documentElement.classList.contains("dark")));
+    setTheme(localStorage.getItem("theme") === "dark");
+    render();
+  </script>
+</body>
+</html>
